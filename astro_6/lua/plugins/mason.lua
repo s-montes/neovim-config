@@ -5,8 +5,8 @@ return {
 		opts = {
 			ensure_installed = {
 				"lua-language-server",
-				"python-lsp-server",
-				"pyright",
+				-- "python-lsp-server",
+				"basedpyright",
 				"gopls",
 				"ruff",
 				"prettier",

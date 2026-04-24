@@ -27,26 +27,28 @@ return {
 		servers = {},
 		---@diagnostic disable: missing-fields
 		config = {
-			pylsp = {
-				settings = {
-					pylsp = {
-						plugins = {
-							jedi = {
-								extra_paths = { "../src" },
-							},
-							jedi_definition = { enabled = false },
-							autopep8 = { enabled = false },
-							yapf = { enabled = false },
-							mccabe = { enabled = false },
-							pyflakes = { enabled = false },
-							flake8 = { enabled = false },
-							black = { enabled = false },
-							ruff = { enabled = false },
-							pycodestyle = { enabled = false },
-						},
-					},
-				},
-			},
+			-- pylsp = {
+			-- 	-- See https://github.com/python-lsp/python-lsp-server/blob/develop/pylsp/config/schema.json
+			-- 	settings = {
+			-- 		pylsp = {
+			-- 			plugins = {
+			-- 				jedi = {
+			-- 					extra_paths = { "../src" },
+			-- 				},
+			-- 				jedi_definition = { enabled = false },
+			-- 				jedi_references = { enabled = false },
+			-- 				autopep8 = { enabled = false },
+			-- 				yapf = { enabled = false },
+			-- 				mccabe = { enabled = false },
+			-- 				pyflakes = { enabled = false },
+			-- 				flake8 = { enabled = false },
+			-- 				black = { enabled = false },
+			-- 				ruff = { enabled = false },
+			-- 				pycodestyle = { enabled = false },
+			-- 			},
+			-- 		},
+			-- 	},
+			-- },
 			ruff = {
 				init_options = {
 					settings = {
@@ -77,14 +79,19 @@ return {
 					},
 				},
 			},
-			pyright = {
+			basedpyright = {
 				settings = {
-					python = {
+					basedpyright = {
+						disableOrganizeImports = true, -- ruff organizes imports
+						-- analysis = { ignore = { '*' } }, -- ruff does linting
 						analysis = {
 							autoSearchPaths = true,
-							typeCheckingMode = "off",
-							diagnosticMode = "openFilesOnly",
 							useLibraryCodeForTypes = true,
+							diagnosticMode = "openFilesOnly",
+							typeCheckingMode = "off",
+							diagnosticSeverityOverrides = {
+								reportOptionalMemberAccess = false, -- "warning"
+							},
 						},
 					},
 				},
